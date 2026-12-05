@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>אתונה בדצמבר</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* DESIGN: modern glassmorphism. Frosted glass panels over a blurred night photo of Athens.
@@ -266,6 +265,7 @@ dialog .row{flex-wrap:wrap}
 .lm.h span{border-radius:7px;background:#0f1b2d}
 .leaflet-container{font-family:Heebo,sans-serif}
 .leaflet-control-attribution{font-size:10px}
+.mapnote{margin:6px 0 0;font-size:12px;color:var(--mute);text-align:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -452,7 +452,6 @@ dialog .row{flex-wrap:wrap}
 
 <dialog id="sheet"><div class="pic" id="spic"></div><div class="in" id="sin"></div></dialog>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 {
 // key: [name, category, description, rating, reviews, what reviewers say, hours on our dates, price, lat, lng, recommended by, area?]
@@ -576,19 +575,65 @@ document.getElementById('days').innerHTML=days.map((d,di)=>{const p=pts(d);
  return `<section class="band post" id="${d.id}"><div class="wrap">
  <div class="phead"><div class="mini"><b>${di+1}</b></div><div><h2>${d.t}</h2><p>${d.sub}</p></div></div>
  <div class="dayrow">
-  <div class="mapbox"><div class="fig"><svg id="map${di}" role="img" aria-label="מפת המסלול של ${d.s}"></svg><div class="lmap" id="lmap${di}"></div></div>
+  <div class="mapbox"><div class="fig"><svg id="map${di}" role="img" aria-label="מפת המסלול של ${d.s}"></svg></div>
    <ol class="legend">${p.map(q=>`<li><button data-go="s-${d.id}-${q.i}"><span class="n">${q.n}</span><span class="tm">${q.t}</span><span>${q.name}</span></button></li>`).join('')}</ol>
-   <a class="routebtn" href="${route}">כל המסלול בגוגל מפות</a></div>
+   <a class="routebtn" href="${route}" target="_blank" rel="noopener">כל המסלול בגוגל מפות ↗</a><p class="mapnote">מפה מאוירת להמחשה. המסלול המדויק נפתח בגוגל מפות.</p></div>
   <div><div class="car" id="car${di}">${d.it.map((x,i)=>card(d,di,x,i)).join('')}</div></div>
  </div></div></section>`}).join('');
 
+
+// illustrated basemap of central Athens (approximate geometry, for orientation)
+const GEO={
+ areas:[
+  ['park','הגן הלאומי',[[37.9762,23.7368],[37.9758,23.7410],[37.9722,23.7418],[37.9700,23.7395],[37.9712,23.7362]]],
+  ['hill','גבעת ליקבטוס',null,[37.9819,23.7431],420,300],
+  ['hill','פילופאפוס',null,[37.9675,23.7195],380,300],
+  ['rock','אקרופוליס',null,[37.9715,23.7262],260,150],
+  ['ruin','האגורה העתיקה',null,[37.9748,23.7220],170,130],
+  ['park','שדה ארס',null,[37.9935,23.7340],330,260]
+ ],
+ roads:[
+  ['ארמו',[[37.97555,23.7348],[37.9765,23.7256],[37.9774,23.7200],[37.9786,23.7140]],1],
+  ['סטדיו',[[37.9762,23.7352],[37.9800,23.7318],[37.9842,23.7281]],1],
+  ['פנפיסטימיו',[[37.9771,23.7360],[37.9810,23.7330],[37.9851,23.7296]],1],
+  ['אקדמיאס',[[37.9784,23.7375],[37.9822,23.7345],[37.9862,23.7312]],0],
+  ['אתינאס',[[37.9763,23.7256],[37.9800,23.7265],[37.9842,23.7276]],0],
+  ['מיטרופולאוס',[[37.9752,23.7343],[37.9757,23.7275]],0],
+  ['וס׳ סופיאס',[[37.9758,23.7362],[37.9768,23.7420],[37.9786,23.7480],[37.9815,23.7560]],1],
+  ['אמליאס',[[37.9752,23.7356],[37.9728,23.7346],[37.9705,23.7328]],1],
+  ['דיוניסיו ארופגיטו',[[37.9700,23.7320],[37.9690,23.7275],[37.9700,23.7230],[37.9718,23.7200]],0],
+  ['סינגרו',[[37.9700,23.7322],[37.9655,23.7285],[37.9600,23.7232]],1],
+  ['פיראוס',[[37.9842,23.7276],[37.9800,23.7200],[37.9760,23.7110],[37.9720,23.7020]],1],
+  ['וס׳ קונסטנטינו',[[37.9740,23.7418],[37.9700,23.7450],[37.9670,23.7480]],0],
+  ['אדריאנו',[[37.9760,23.7236],[37.9745,23.7268],[37.9733,23.7295]],0],
+  ['סקופה',[[37.9790,23.7352],[37.9773,23.7408]],0]
+ ],
+ places:[['סינטגמה',37.9757,23.7350],['מונסטיראקי',37.9761,23.7256],['אומוניה',37.9841,23.7280],['פלאקה',37.9727,23.7300],['פסירי',37.9785,23.7238],['קולונקי',37.9790,23.7425],['פנגרטי',37.9655,23.7455],['קרמייקוס',37.9782,23.7150],['תיסיו',37.9760,23.7190],['פטרלונה',37.9700,23.7080]]
+};
+function basemap(W,H,X,Y,sc){
+ const K=Math.cos(37.97*Math.PI/180),mx=m=>m/111000*sc,pt=ll=>`${X(ll).toFixed(1)},${Y(ll).toFixed(1)}`;
+ const fill={park:'#cfe5c2',hill:'#d8e6c6',rock:'#e9dcc0',ruin:'#ece3cf'};
+ let o=`<rect width="${W}" height="${H}" fill="#f4f1ea"/>`,lab='';
+ GEO.areas.forEach(([t,n,poly,c,rx,ry])=>{let cx,cy;
+  if(poly){o+=`<polygon points="${poly.map(pt).join(' ')}" fill="${fill[t]}"/>`;cx=poly.reduce((a,q)=>a+X(q),0)/poly.length;cy=poly.reduce((a,q)=>a+Y(q),0)/poly.length}
+  else{cx=X(c);cy=Y(c);o+=`<ellipse cx="${cx}" cy="${cy}" rx="${mx(rx)}" ry="${mx(ry)}" fill="${fill[t]}"${t==='rock'?' stroke="#cdb98e" stroke-width="1.5"':''}/>`;
+   if(t==='rock'){const w=Math.min(26,mx(rx)*.8);o+=`<g transform="translate(${cx-w/2} ${cy-w*.45})" fill="#b59a63"><rect y="${w*.55}" width="${w}" height="${w*.12}"/>${[0,1,2,3,4].map(i=>`<rect x="${w*(.06+i*.2)}" y="${w*.25}" width="${w*.1}" height="${w*.3}"/>`).join('')}<polygon points="0,${w*.25} ${w/2},${w*.05} ${w},${w*.25}"/></g>`}}
+  if(cx>-20&&cx<W+20&&cy>-10&&cy<H+10)lab+=`<text x="${cx}" y="${cy+(t==='rock'?Math.min(18,mx(ry))+10:4)}" text-anchor="middle" font-size="10" font-weight="600" fill="#6d7a5c" paint-order="stroke" stroke="#f4f1ea" stroke-width="3">${n}</text>`});
+ GEO.roads.forEach(([n,r,big])=>{const d=r.map(pt).join(' ');o+=`<polyline points="${d}" fill="none" stroke="#d9d2c3" stroke-width="${big?7:5}" stroke-linecap="round" stroke-linejoin="round"/>`});
+ GEO.roads.forEach(([n,r,big])=>{const d=r.map(pt).join(' ');o+=`<polyline points="${d}" fill="none" stroke="#fff" stroke-width="${big?4.5:3}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const a=r[Math.floor((r.length-1)/2)],b=r[Math.floor((r.length-1)/2)+1]||a,mx2=(X(a)+X(b))/2,my2=(Y(a)+Y(b))/2;
+  let ang=Math.atan2(Y(b)-Y(a),X(b)-X(a))*180/Math.PI;if(ang>90)ang-=180;if(ang<-90)ang+=180;
+  if(mx2>30&&mx2<W-30&&my2>12&&my2<H-12&&Math.hypot(X(b)-X(a),Y(b)-Y(a))>50)lab+=`<text transform="translate(${mx2} ${my2}) rotate(${ang.toFixed(1)})" y="-5" text-anchor="middle" font-size="9" fill="#8a8578" paint-order="stroke" stroke="#f4f1ea" stroke-width="3">${n}</text>`});
+ GEO.places.forEach(([n,la,lo])=>{const x=X([la,lo]),y=Y([la,lo]);if(x>25&&x<W-25&&y>10&&y<H-10)lab+=`<text x="${x}" y="${y}" text-anchor="middle" font-size="11" font-weight="700" fill="#4a5568" opacity=".7" paint-order="stroke" stroke="#f4f1ea" stroke-width="3">${n}</text>`});
+ return o+lab;
+}
 function drawMaps(){days.forEach((d,di)=>{const s=document.getElementById('map'+di);if(!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W)return;
  const p=pts(d);const all=[HOTEL,...p.map(q=>q.ll)];
  let la=all.map(a=>a[0]),lo=all.map(a=>a[1]);let a0=Math.min(...la),a1=Math.max(...la),o0=Math.min(...lo),o1=Math.max(...lo);
- const k=Math.cos(37.97*Math.PI/180),pad=30;let w=(o1-o0)*k||.002,h=(a1-a0)||.002;const sc=Math.min((W-2*pad)/w,(H-2*pad)/h);
+ const k=Math.cos(37.97*Math.PI/180),pad=34;let w=(o1-o0)*k||.002,h=(a1-a0)||.002;const sc=Math.min((W-2*pad)/w,(H-2*pad)/h);
  const ox=(W-w*sc)/2,oy=(H-h*sc)/2;const X=ll=>ox+(ll[1]-o0)*k*sc,Y=ll=>H-(oy+(ll[0]-a0)*sc);
  let g='';
- for(let i=1;i<6;i++){g+=`<line x1="0" x2="${W}" y1="${H*i/6}" y2="${H*i/6}" stroke="var(--line)" stroke-width="1"/><line y1="0" y2="${H}" x1="${W*i/6}" x2="${W*i/6}" stroke="var(--line)" stroke-width="1"/>`}
+ g+=basemap(W,H,X,Y,sc);
  const line=[HOTEL,...p.map(q=>q.ll)].map(ll=>`${X(ll).toFixed(1)},${Y(ll).toFixed(1)}`).join(' ');
  g+=`<polyline points="${line}" fill="none" stroke="var(--coral)" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round" stroke-linejoin="round"/>`;
  g+=`<rect x="${X(HOTEL)-11}" y="${Y(HOTEL)-11}" width="22" height="22" rx="6" fill="var(--ink)"/><text x="${X(HOTEL)}" y="${Y(HOTEL)+4}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--bg)">H</text>`;
@@ -604,22 +649,6 @@ document.addEventListener('click',e=>{
 });
 
 
-const LM=[];
-function leafMaps(){if(!window.L)return;days.forEach((d,di)=>{const el=document.getElementById('lmap'+di);if(!el)return;const p=pts(d);
- let m;try{m=L.map(el,{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false,zoomSnap:.25});}catch(e){return}
- let ok=false;
- L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'© OpenStreetMap © CARTO'})
-  .on('tileload',()=>{if(!ok){ok=true;el.classList.add('on')}}).addTo(m);
- const all=[HOTEL,...p.map(q=>q.ll)];
- L.polyline(all,{color:'#1650a8',weight:3,opacity:.85,dashArray:'6 7'}).addTo(m);
- L.marker(HOTEL,{icon:L.divIcon({className:'lm h',html:'<span>H</span>',iconSize:[26,26]}),title:'Elia Ermou'}).addTo(m);
- p.forEach(q=>L.marker(q.ll,{icon:L.divIcon({className:'lm',html:`<span data-go="s-${d.id}-${q.i}">${q.n}</span>`,iconSize:[26,26]}),title:q.name}).addTo(m));
- m.fitBounds(all,{padding:[28,28]});LM.push({m,all});
- setTimeout(()=>{if(!ok){m.remove();el.remove()}},6000);
-});
- const lro=new ResizeObserver(()=>LM.forEach(x=>{x.m.invalidateSize();x.m.fitBounds(x.all,{padding:[28,28]})}));
- document.querySelectorAll('.mapbox .fig').forEach(f=>lro.observe(f));}
-leafMaps();
 const cats=['הכל',...new Set(['שופינג','ברים',...Object.values(P).map(p=>p[1])])];let cur='הכל';
 const chips=document.getElementById('chips'),ex=document.getElementById('ex');
 function draw(){chips.innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join('');
