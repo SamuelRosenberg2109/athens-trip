@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>אתונה בדצמבר</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* DESIGN: modern glassmorphism. Frosted glass panels over a blurred night photo of Athens.
@@ -256,6 +257,15 @@ footer{background:var(--key) top center/20px 16px repeat-x;padding-top:44px}
 .fri .links{margin-top:10px}
 .acts .links{gap:6px}.acts .lk{min-height:34px;padding:5px 12px;font-size:13px}
 dialog .row{flex-wrap:wrap}
+/* real street map (Leaflet + CARTO tiles), SVG sketch underneath as fallback */
+.mapbox .fig{background:#eef3f8;isolation:isolate}
+.lmap{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .4s;border-radius:16px;background:#eef3f8}
+.lmap.on{opacity:1}
+.lm span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#1650a8;color:#fff;font:700 12px Heebo,sans-serif;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer;transition:background .25s,transform .25s}
+.lm span.on{background:var(--gold);transform:scale(1.15)}
+.lm.h span{border-radius:7px;background:#0f1b2d}
+.leaflet-container{font-family:Heebo,sans-serif}
+.leaflet-control-attribution{font-size:10px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -442,6 +452,7 @@ dialog .row{flex-wrap:wrap}
 
 <dialog id="sheet"><div class="pic" id="spic"></div><div class="in" id="sin"></div></dialog>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 {
 // key: [name, category, description, rating, reviews, what reviewers say, hours on our dates, price, lat, lng, recommended by, area?]
@@ -565,7 +576,7 @@ document.getElementById('days').innerHTML=days.map((d,di)=>{const p=pts(d);
  return `<section class="band post" id="${d.id}"><div class="wrap">
  <div class="phead"><div class="mini"><b>${di+1}</b></div><div><h2>${d.t}</h2><p>${d.sub}</p></div></div>
  <div class="dayrow">
-  <div class="mapbox"><div class="fig"><svg id="map${di}" role="img" aria-label="מפת המסלול של ${d.s}"></svg></div>
+  <div class="mapbox"><div class="fig"><svg id="map${di}" role="img" aria-label="מפת המסלול של ${d.s}"></svg><div class="lmap" id="lmap${di}"></div></div>
    <ol class="legend">${p.map(q=>`<li><button data-go="s-${d.id}-${q.i}"><span class="n">${q.n}</span><span class="tm">${q.t}</span><span>${q.name}</span></button></li>`).join('')}</ol>
    <a class="routebtn" href="${route}">כל המסלול בגוגל מפות</a></div>
   <div><div class="car" id="car${di}">${d.it.map((x,i)=>card(d,di,x,i)).join('')}</div></div>
@@ -592,6 +603,23 @@ document.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);
 });
 
+
+const LM=[];
+function leafMaps(){if(!window.L)return;days.forEach((d,di)=>{const el=document.getElementById('lmap'+di);if(!el)return;const p=pts(d);
+ let m;try{m=L.map(el,{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false,zoomSnap:.25});}catch(e){return}
+ let ok=false;
+ L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'© OpenStreetMap © CARTO'})
+  .on('tileload',()=>{if(!ok){ok=true;el.classList.add('on')}}).addTo(m);
+ const all=[HOTEL,...p.map(q=>q.ll)];
+ L.polyline(all,{color:'#1650a8',weight:3,opacity:.85,dashArray:'6 7'}).addTo(m);
+ L.marker(HOTEL,{icon:L.divIcon({className:'lm h',html:'<span>H</span>',iconSize:[26,26]}),title:'Elia Ermou'}).addTo(m);
+ p.forEach(q=>L.marker(q.ll,{icon:L.divIcon({className:'lm',html:`<span data-go="s-${d.id}-${q.i}">${q.n}</span>`,iconSize:[26,26]}),title:q.name}).addTo(m));
+ m.fitBounds(all,{padding:[28,28]});LM.push({m,all});
+ setTimeout(()=>{if(!ok){m.remove();el.remove()}},6000);
+});
+ const lro=new ResizeObserver(()=>LM.forEach(x=>{x.m.invalidateSize();x.m.fitBounds(x.all,{padding:[28,28]})}));
+ document.querySelectorAll('.mapbox .fig').forEach(f=>lro.observe(f));}
+leafMaps();
 const cats=['הכל',...new Set(['שופינג','ברים',...Object.values(P).map(p=>p[1])])];let cur='הכל';
 const chips=document.getElementById('chips'),ex=document.getElementById('ex');
 function draw(){chips.innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join('');
