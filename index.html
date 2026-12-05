@@ -266,13 +266,29 @@ dialog .row{flex-wrap:wrap}
 .leaflet-container{font-family:Heebo,sans-serif}
 .leaflet-control-attribution{font-size:10px}
 .mapnote{margin:6px 0 0;font-size:12px;color:var(--mute);text-align:center}
+/* floating dock: glass + gold meander, Greek numerals for days */
+.dock{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:30;transition:transform .45s cubic-bezier(.2,.8,.2,1);max-width:calc(100vw - 16px)}
+.dock.show{transform:translate(-50%,0)}
+.dk{position:relative;display:flex;gap:2px;padding:12px 6px 6px;border-radius:22px;background:var(--glass2);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid color-mix(in srgb,var(--gold) 55%,var(--edge));box-shadow:0 14px 40px -12px rgba(8,24,60,.55)}
+.dk::before{content:"";position:absolute;top:3px;inset-inline:16px;height:6px;background:var(--key) center/10px 8px repeat-x;opacity:.8}
+.dk a{flex:1 1 0;min-width:38px;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 6px;border-radius:14px;text-decoration:none;color:var(--ink);transition:background .25s,color .25s}
+.dk a:hover{background:var(--blue-soft)}
+.dk a.on{background:var(--blue);color:#fff}
+.dk svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dk .gk{font-family:Georgia,'Times New Roman',serif;font-size:19px;line-height:20px;font-weight:700;color:var(--gold)}
+.dk a.on .gk{color:#fff}
+.dk small{font-size:10px;font-weight:600;line-height:1;white-space:nowrap}
+.dk .totop{background:var(--gold);color:#1b1300;margin-inline-start:4px}
+.dk .totop:hover{background:#d9b24a}
+footer{padding-bottom:110px}
+@media(max-width:420px){.dk{padding:11px 4px 5px;gap:0}.dk a{min-width:0;padding:4px 2px}.dk small{display:none}.dk a{min-height:44px}.dk a.on small,.dk .totop small{display:block;font-size:9px}.dk svg{width:18px;height:18px}.dk .gk{font-size:17px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
 
-<header class="top"><div class="wrap">
+<header class="top" id="top"><div class="wrap">
   <div class="prof">
     <div class="av"><img src="imgs/kuzina.jpg" alt="Kuzina"></div>
     <div>
@@ -431,6 +447,7 @@ dialog .row{flex-wrap:wrap}
   <ul class="pack" id="packlist"></ul>
 </div></section>
 
+<nav class="dock" id="dock" aria-label="ניווט מהיר"><div class="dk"><a href="#luxe" data-sec="luxe"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><small>שופינג</small></a><a href="#day1" data-sec="day1"><span class="gk">Αʹ</span><small>רביעי</small></a><a href="#day2" data-sec="day2"><span class="gk">Βʹ</span><small>חמישי</small></a><a href="#day3" data-sec="day3"><span class="gk">Γʹ</span><small>שישי</small></a><a href="#day4" data-sec="day4"><span class="gk">Δʹ</span><small>שבת</small></a><a href="#friday" data-sec="friday"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><small>הערב</small></a><a href="#explore" data-sec="explore"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><small>מקומות</small></a><a href="#tips" data-sec="tips"><svg viewBox="0 0 24 24"><path d="M4 7h16M5 4h14l1 3H4zM6 7v11M10 7v11M14 7v11M18 7v11M4 18h16v2H4z"/></svg><small>טיפים</small></a><a href="#top" class="totop" aria-label="חזרה למעלה"><svg viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></svg><small>למעלה</small></a></div></nav>
 <footer class="band"><div class="wrap">
   <b>מקורות</b>
   <ul>
@@ -682,6 +699,12 @@ if('IntersectionObserver' in window){
   sec.querySelectorAll(`[data-go="${e.target.id}"]`).forEach(x=>x.classList.add('on'))}),{rootMargin:'-42% 0px -52% 0px'});
  document.querySelectorAll('.slide').forEach(s=>act.observe(s));
 }
+
+{const dock=document.getElementById('dock'),links=[...dock.querySelectorAll('[data-sec]')];
+ const tog=()=>dock.classList.toggle('show',scrollY>window.innerHeight*.6);addEventListener('scroll',tog,{passive:true});tog();
+ if('IntersectionObserver' in window){const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.dataset.sec===e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+  ['luxe','shop','day1','day2','day3','day4','friday','explore','tips','pack'].forEach(id=>{const el=document.getElementById(id);if(el)so.observe(el)});}
+ dock.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const id=a.getAttribute('href').slice(1);const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});}
 document.getElementById('count').textContent=n>1?`עוד ${n} ימים להמראה`:n===1?'מחר טסים!':'כבר באתונה';
 }
 </script>
