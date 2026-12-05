@@ -5,177 +5,262 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>אתונה בדצמבר</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: שמח, צבעוני, כמו פיד אינסטגרם של חבר שכבר היה שם
-   IDEA: פרופיל אינסטגרם של הטיול: סטוריז לכל יום, פוסט עם מפת מסלול וקרוסלה, גריד אקספלור
-   PICTURE: תמונות אמיתיות מגוגל מפות, ומפת מסלול מצוירת לכל יום
-   COLOUR and TYPE: קורל, מנדרינה, צהוב שמש וטורקיז אגאי על לבן; Heebo 900 ו-400
-   LAYOUT: פרופיל, סטוריז, יום = מפה + קרוסלת כרטיסים מלאים, ערב שישי, גריד מקומות, טיפים */
+/* DESIGN: modern glassmorphism. Frosted glass panels over a blurred night photo of Athens.
+   Solid type (no gradient text), Aegean blue accent, a touch of gold. Vertical flow everywhere,
+   sticky route map on desktop that follows the card you're reading. */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0e0e12);--ink:light-dark(#141414,#f4f4f6);--mute:light-dark(#62626a,#a3a3ad);
---card:light-dark(#f6f5f3,#1a1a21);--line:light-dark(#e8e8e8,#2a2a33);--mapbg:light-dark(#eef6f7,#13252a);
---coral:#ff4f5a;--orange:#ff9a1f;--sun:#ffd23f;--sea:#0aa5b8;
---ring:conic-gradient(from 200deg,var(--sun),var(--orange),var(--coral),var(--orange),var(--sun))}
+--bg:light-dark(#edf1f6,#0a111d);--ink:light-dark(#0f1b2d,#eef3fa);--mute:light-dark(#566377,#9aa8bb);
+--glass:light-dark(rgba(255,255,255,.56),rgba(22,32,50,.52));--glass2:light-dark(rgba(255,255,255,.82),rgba(30,42,64,.78));
+--edge:light-dark(rgba(255,255,255,.8),rgba(255,255,255,.12));--line:light-dark(rgba(15,27,45,.1),rgba(255,255,255,.1));
+--blue:#1650a8;--blue-soft:light-dark(rgba(22,80,168,.1),rgba(120,170,255,.16));--blue-ink:light-dark(#1650a8,#8db8ff);
+--gold:#c9a23a;--coral:#1650a8;--card:var(--glass);
+--shadow:inset 0 1px 0 var(--edge),0 20px 44px -26px rgba(8,24,60,.55);
+--blur:blur(22px) saturate(170%);--r:24px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance;font-weight:900}
-h2{font-size:clamp(28px,5vw,44px)}
-h3{font-size:19px;font-weight:800}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Heebo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:-12%;z-index:-2;background:url(imgs/kuzina.jpg) center/cover;filter:blur(70px) saturate(1.4);opacity:.55}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:light-dark(rgba(237,241,246,.5),rgba(10,17,29,.55))}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4.4vw,44px)}
+h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
 a{color:inherit}
 img{display:block;width:100%;height:100%;object-fit:cover}
-.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
-.band{padding:clamp(28px,4vw,52px) 0}
-.scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(32px,5vw,64px) 0}
+.scroll{overflow:visible}
 button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
-.note{font-size:14px;color:var(--mute)}
+:focus-visible{outline:2px solid var(--blue-ink);outline-offset:3px}
+.note{font-size:15px;color:var(--mute);margin:8px 0 0;max-width:62ch}
+.kick{display:block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-ink);margin-bottom:8px}
 
-/* profile */
-.top{padding-top:24px}
-.prof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center}
-.av{width:clamp(96px,18vw,150px);aspect-ratio:1;border-radius:50%;padding:4px;background:var(--ring)}
-.av img{border-radius:50%;border:4px solid var(--bg)}
-.handle{font-size:15px;color:var(--mute);font-weight:500;direction:ltr;text-align:right}
-.prof h1{font-size:clamp(32px,6vw,58px);margin:2px 0 10px}
-.stats{display:flex;flex-wrap:wrap;gap:22px;margin-bottom:10px}
-.stats b{display:block;font-size:22px;font-weight:900;line-height:1}
-.stats span{font-size:14px;color:var(--mute)}
-.bio{max-width:58ch;margin:0}
-.flights{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.pill{display:inline-flex;align-items:center;gap:6px;max-width:100%;background:var(--card);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500}
-.pill i{width:9px;height:9px;border-radius:50%;background:var(--coral);flex:none}
-.pill.s i{background:var(--sea)}.pill.y i{background:var(--orange)}
-.count{background:var(--ink);color:var(--bg)}.count i{background:var(--sun)}
-.collage{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:6px;height:clamp(240px,42vw,440px);margin-top:26px;border-radius:22px;overflow:hidden}
-.collage div{position:relative;overflow:hidden}
+/* glass surfaces */
+.prof,.slide,.mapbox,.snc,.card,.pack label,.chip,.pill,.phead,dialog,.fri .txtcol{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--edge);box-shadow:var(--shadow)}
+
+/* progress */
+#prog{position:fixed;top:0;inset-inline:0;height:3px;background:var(--blue);transform:scaleX(0);transform-origin:right;z-index:20}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* header */
+.top{padding-top:clamp(16px,3vw,32px)}
+.prof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,4vw,40px);align-items:center;border-radius:32px;padding:clamp(18px,3vw,32px)}
+.av{width:clamp(96px,16vw,140px);aspect-ratio:1;border-radius:50%;padding:3px;border:2px solid var(--gold)}
+.av img{border-radius:50%}
+.handle{font-size:14px;color:var(--mute);font-weight:500;direction:ltr;text-align:right}
+.prof h1{font-size:clamp(34px,6vw,62px);margin:4px 0 6px}
+.greek{font-family:Georgia,'Times New Roman',serif;font-style:italic;color:var(--gold);font-size:clamp(16px,2.2vw,19px);margin:0 0 14px;direction:ltr;text-align:right}
+.stats{display:flex;flex-wrap:wrap;gap:26px;margin-bottom:12px}
+.stats b{display:block;font-size:26px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.stats span{font-size:13px;color:var(--mute)}
+.bio{max-width:60ch;margin:0;color:var(--ink);opacity:.86}
+.flights{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pill{display:inline-flex;align-items:center;gap:7px;max-width:100%;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500;box-shadow:none}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--blue);flex:none}
+.pill.s i{background:var(--blue-ink)}.pill.y i{background:var(--gold)}
+.pill.count{background:var(--blue);color:#fff;border-color:transparent}.count i{background:var(--gold)}
+.collage{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;height:clamp(240px,40vw,440px);margin-top:16px;border-radius:32px;overflow:hidden}
+.collage div{position:relative;overflow:hidden;border-radius:8px}
 .collage div:first-child{grid-row:span 2}
-.collage span{position:absolute;inset-inline-start:10px;bottom:10px;background:#0009;color:#fff;font-size:13px;font-weight:500;padding:3px 10px;border-radius:999px}
-.stories{display:flex;gap:18px;padding:22px 0 6px}
-.story{flex:none;width:84px;text-align:center;text-decoration:none;font-size:13px;font-weight:500}
-.story .ringd{width:76px;height:76px;border-radius:50%;padding:3px;background:var(--ring);margin:0 auto 6px}
-.story .ringd>*{border-radius:50%;border:3px solid var(--bg);width:100%;height:100%}
-.story .ph{display:grid;place-items:center;background:var(--coral);color:#fff;font-weight:900;font-size:22px}
-@media(max-width:600px){.prof{grid-template-columns:1fr}.av{width:84px}.collage{grid-template-columns:1.4fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr))}.collage div:first-child{grid-row:span 3}.collage div:nth-child(n+5){display:none}}
-nav.sticky{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line)}
-nav.sticky .scroll{display:flex;gap:6px;padding:8px max(4vw,16px);max-width:1100px;margin:0 auto}
-nav.sticky a{flex:none;padding:9px 14px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px}
-nav.sticky a:hover{background:var(--card)}
-@media(max-width:900px){nav.sticky{position:static}}
+.collage span{position:absolute;inset-inline-start:12px;bottom:12px;background:rgba(10,18,34,.42);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:13px;font-weight:500;padding:4px 12px;border-radius:999px}
+@supports (animation-timeline:view()){
+ .collage img{scale:1.18;animation:par linear both;animation-timeline:view()}
+ @keyframes par{from{translate:0 -7%}to{translate:0 7%}}
+}
+.stories{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 26px;padding:28px 0 4px}
+.story{flex:none;width:96px;text-align:center;text-decoration:none;font-size:14px;font-weight:600;transition:transform .25s}
+.story:hover{transform:translateY(-4px)}
+.story .ringd{width:84px;height:84px;border-radius:50%;padding:3px;border:2px solid var(--blue);margin:0 auto 8px;background:var(--glass)}
+.story .ringd>*{border-radius:50%;width:100%;height:100%}
 
-/* day */
-.post{border-top:1px solid var(--line)}
-.phead{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.mini{width:46px;height:46px;border-radius:50%;padding:2px;background:var(--ring);flex:none}
-.mini b{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:2px solid var(--bg);background:var(--ink);color:var(--bg);font-size:15px}
-.phead h2{font-size:clamp(23px,3.4vw,32px)}
-.phead p{margin:0;color:var(--mute);font-size:14px}
-.dayrow{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start}
-@media(max-width:760px){.dayrow{grid-template-columns:1fr}.legend{display:none}}
-.mapbox{background:var(--mapbg);border-radius:18px;padding:12px}
-.mapbox .fig{position:relative;height:230px}
+/* shopping & nightlife */
+.sn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.snc{border-radius:var(--r);padding:22px 18px 14px}
+.snc h3{font-size:24px;margin-bottom:12px}
+.snc.night{background:rgba(9,20,42,.62);color:#fff;border-color:rgba(255,255,255,.14)}
+.snc.night .kick{color:var(--gold)}
+.snl{list-style:none;margin:0;padding:0;display:grid}
+.snl li+li{border-top:1px solid var(--line)}
+.snc.night .snl li+li{border-color:rgba(255,255,255,.12)}
+.snl button,.snl .rowx{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;border:0;border-radius:14px;padding:10px 6px;text-align:start;background:transparent;color:inherit;transition:background .2s}
+.snl button:hover{background:var(--glass2)}
+.snc.night .snl button:hover{background:rgba(255,255,255,.08)}
+.snl .th{position:relative;display:block;width:56px;height:56px;border-radius:14px;overflow:hidden}
+.snl b{display:block;font-weight:700;font-size:16px}
+.snl small{display:block;font-size:13px;opacity:.72}
+.when{font-size:12px;font-weight:700;background:var(--blue-soft);color:var(--blue-ink);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.snc.night .when{background:rgba(255,255,255,.12);color:#fff}
+
+/* days */
+.phead{position:sticky;top:12px;z-index:5;display:inline-flex;align-items:center;gap:12px;margin-bottom:18px;border-radius:999px;padding:8px 20px 8px 8px;max-width:100%}
+.mini{width:42px;height:42px;border-radius:50%;flex:none}
+.mini b{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--blue);color:#fff;font-size:16px;font-weight:800}
+.phead h2{font-size:clamp(18px,2.6vw,26px)}
+.phead p{margin:0;color:var(--mute);font-size:13px}
+.dayrow{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;align-items:start}
+.mapbox{position:sticky;top:96px;border-radius:var(--r);padding:12px}
+.mapbox .fig{position:relative;height:300px;border-radius:16px;overflow:hidden;background:var(--glass2)}
 .mapbox svg{position:absolute;inset:0;width:100%;height:100%}
+.mapbox svg g circle{transition:fill .25s}
+.mapbox svg g.on circle{fill:var(--gold)}
 .legend{list-style:none;margin:10px 0 0;padding:0;font-size:14px}
-.legend li{display:flex;gap:8px;align-items:center;padding:3px 0}
-.legend button{border:0;background:none;padding:0;text-align:start;display:flex;gap:8px;align-items:center;min-height:28px}
-.legend .n{width:22px;height:22px;border-radius:50%;background:var(--coral);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;flex:none}
-.legend .tm{font-weight:800;direction:ltr;min-width:42px}
-.routebtn{display:block;margin-top:10px;text-align:center;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:800;border-radius:12px;padding:10px;font-size:14px}
-.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
-.slide{flex:0 0 min(84%,320px);scroll-snap-align:start;background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.slide .pic>*:not(.time):not(.tag):not(.num){position:absolute;inset:0}
-.slide .pic{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,var(--coral),var(--orange))}
-.time{position:absolute;top:10px;right:10px;background:#fff;color:#141414;font-weight:900;font-size:16px;padding:4px 12px;border-radius:999px;direction:ltr}
-.tag{position:absolute;top:10px;left:10px;background:var(--sun);color:#141414;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px}
-.num{position:absolute;bottom:10px;right:10px;width:28px;height:28px;border-radius:50%;background:var(--coral);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center;border:2px solid #fff}
-.cap{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.legend button{border:0;background:none;padding:4px 6px;border-radius:10px;width:100%;text-align:start;display:flex;gap:10px;align-items:center;min-height:32px;transition:background .2s}
+.legend button.on{background:var(--blue-soft)}
+.legend .n{width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;flex:none;transition:background .25s}
+.legend button.on .n{background:var(--gold)}
+.legend .tm{font-weight:700;direction:ltr;min-width:42px}
+.routebtn{display:block;margin-top:10px;text-align:center;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;border-radius:14px;padding:11px;font-size:14px}
+.car{display:flex;flex-direction:column;gap:16px}
+.slide{border-radius:var(--r);overflow:hidden;display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);transition:border-color .3s,box-shadow .3s}
+.slide.on{border-color:var(--blue-ink);box-shadow:inset 0 1px 0 var(--edge),0 24px 50px -24px rgba(22,80,168,.6)}
+.slide .pic{position:relative;min-height:220px;background:var(--glass2)}
+.slide .pic>*:not(.time):not(.tag):not(.num):not(.ai){position:absolute;inset:0}
+.time{position:absolute;top:12px;right:12px;background:var(--glass2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--ink);font-weight:800;font-size:15px;padding:4px 12px;border-radius:999px;direction:ltr}
+.tag{position:absolute;top:12px;left:12px;background:var(--blue);color:#fff;font-weight:600;font-size:12px;padding:4px 10px;border-radius:999px}
+.tag.shopt{background:var(--gold);color:#1b1300}
+.num{position:absolute;bottom:12px;right:12px;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center;border:2px solid #fff}
+.cap{padding:16px 18px;display:flex;flex-direction:column;gap:8px}
 .cap p{margin:0;font-size:15px}
-.rate{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute);flex-wrap:wrap}
-.rate b{color:var(--ink);font-size:15px}
-.stars{color:var(--orange);letter-spacing:1px}
-.say{background:var(--bg);border-radius:12px;padding:8px 10px;font-size:14px;color:var(--mute)}
-.say strong{color:var(--ink);font-weight:800}
+.rate{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.rate b{color:var(--ink);font-size:14px}
+.stars{color:var(--gold);letter-spacing:1px}
+.desc{color:var(--mute);font-size:14px}
+.say{background:var(--glass2);border-radius:14px;padding:10px 12px;font-size:14px;color:var(--mute)}
+.say strong{color:var(--ink);font-weight:700}
 .meta{display:flex;flex-wrap:wrap;gap:6px}
-.meta span{font-size:13px;background:var(--bg);border-radius:999px;padding:2px 10px;color:var(--mute)}
-.acts{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:4px}
+.meta span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--mute)}
+.acts{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
 .heart{width:44px;height:44px;border:0;background:transparent;display:grid;place-items:center;border-radius:50%}
-.heart svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:2}
-.heart[aria-pressed=true] svg{fill:var(--coral);stroke:var(--coral)}
-.maplink{font-size:14px;font-weight:500;text-decoration:none;color:var(--sea)}
-.txt{display:grid;place-items:center;text-align:center;padding:20px;color:#fff;font-weight:900;font-size:24px;line-height:1.15;height:100%}
-.cnav{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
-.cnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:20px}
+.heart svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.8}
+.heart[aria-pressed=true] svg{fill:var(--blue);stroke:var(--blue)}
+.maplink{font-size:14px;font-weight:600;text-decoration:none;color:var(--blue-ink)}
+.ill{width:100%;height:100%}.ill svg{display:block;width:100%;height:100%}
+.cnav{display:none}
 
 /* friday */
-.fri{background:linear-gradient(160deg,var(--coral),var(--orange));color:#fff}
-.fri .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:center}
-.fri .big{border-radius:24px;overflow:hidden;aspect-ratio:4/5;padding:5px;background:var(--ring)}
-.fri .big img{border-radius:20px}
-.fri .price{font-size:clamp(44px,7vw,72px);font-weight:900;line-height:1;margin:14px 0 4px}
-.fri p{margin:8px 0;max-width:54ch}
-.fri .alt{background:#ffffff26;border-radius:16px;padding:12px 16px;margin-top:10px}
-.fri .alt b{display:block;font-size:17px}
-@media(max-width:700px){.fri .grid2{grid-template-columns:1fr}.fri .big{aspect-ratio:1}}
+.fri{position:relative;color:#fff;background:#0b1730 url(imgs/nyx.jpg) center/cover;isolation:isolate}
+.fri::before{content:"";position:absolute;inset:0;background:rgba(6,14,30,.5);z-index:-1}
+.fri .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,40px);align-items:center}
+.fri .big{border-radius:28px;overflow:hidden;aspect-ratio:4/5;border:1px solid rgba(255,255,255,.3)}
+.fri .txtcol{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.24);border-radius:28px;padding:clamp(20px,3vw,32px)}
+.fri .kick{color:var(--gold)}
+.fri .price{font-size:clamp(34px,5vw,54px);font-weight:800;letter-spacing:-.02em;line-height:1;margin:14px 0 4px}
+.fri p{margin:8px 0;max-width:56ch}
+.fri .alt{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px 16px;margin-top:10px}
+.fri .alt b{display:block;font-size:16px}
 
 /* explore */
-.chips{display:flex;gap:8px;margin:14px 0 16px}
-.chip{flex:none;min-height:42px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:500}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
-.tile{position:relative;aspect-ratio:1;border:0;padding:0;overflow:hidden;background:var(--card)}
-.tile .nm{position:absolute;inset:auto 0 0 0;padding:28px 10px 8px;background:linear-gradient(transparent,#000c);color:#fff;font-weight:800;font-size:clamp(13px,2vw,16px);text-align:start}
-.tile .rt{position:absolute;top:8px;inset-inline-start:8px;background:#fff;color:#141414;font-weight:800;font-size:12px;padding:2px 8px;border-radius:999px}
-.tile img{transition:transform .3s}.tile:hover img{transform:scale(1.04)}
-.ph{width:100%;height:100%;display:grid;place-items:center;text-align:center;padding:10px;overflow-wrap:anywhere;color:#fff;font-weight:900;font-size:clamp(14px,3vw,24px);background:linear-gradient(135deg,var(--sea),#086f7c)}
-dialog{border:0;padding:0;border-radius:22px;max-width:460px;width:calc(100% - 24px);max-height:90vh;background:var(--bg);color:var(--ink)}
-dialog::backdrop{background:#000a}
-dialog .pic{aspect-ratio:16/10}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 18px}
+.chip{flex:none;min-height:40px;padding:8px 16px;border-radius:999px;font-weight:500;box-shadow:none}
+.chip[aria-pressed=true]{background:var(--blue);color:#fff;border-color:transparent}
+.ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{position:relative;aspect-ratio:1;border:0;padding:0;overflow:hidden;background:var(--glass);border-radius:18px}
+.tile .nm{position:absolute;inset:auto 8px 8px 8px;padding:6px 10px;border-radius:12px;background:rgba(10,18,34,.42);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.2);color:#fff;font-weight:600;font-size:clamp(12px,1.8vw,15px);text-align:start}
+.tile .rt{position:absolute;top:8px;inset-inline-start:8px;background:var(--glass2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);font-weight:700;font-size:12px;padding:2px 8px;border-radius:999px}
+.tile img,.tile .ill{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.tile:hover img,.tile:hover .ill{transform:scale(1.05)}
+.ph{width:100%;height:100%;display:grid;place-items:center;text-align:center;padding:10px;color:#fff;font-weight:700;background:var(--blue)}
+dialog{padding:0;border-radius:28px;max-width:460px;width:calc(100% - 24px);max-height:90vh;color:var(--ink);background:var(--glass2)}
+dialog::backdrop{background:rgba(5,12,25,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+dialog .pic{aspect-ratio:16/10;position:relative}
 dialog .in{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px}
 dialog .in p{margin:0}
 dialog .row{display:flex;gap:10px;margin-top:6px}
-dialog .btn{flex:1;min-height:46px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);font-weight:800;display:grid;place-items:center;text-decoration:none}
-dialog .btn.o{background:var(--card);color:var(--ink)}
+dialog .btn{flex:1;min-height:46px;border-radius:14px;border:0;background:var(--ink);color:var(--bg);font-weight:700;display:grid;place-items:center;text-decoration:none}
+dialog .btn.o{background:var(--glass);color:var(--ink);border:1px solid var(--line)}
 
 /* tips */
-.hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
-.card{border-radius:20px;padding:20px;color:#141414}
-.card h3{margin-bottom:8px;font-size:21px}
+.hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.card{border-radius:var(--r);padding:20px;color:var(--ink)}
+.card h3{margin-bottom:10px;font-size:20px;display:flex;align-items:center;gap:10px}
+.card h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--blue);flex:none}
+.c1 h3::before{background:var(--gold)}.c4 h3::before{background:#e0533d}.c5 h3::before{background:#2f8a5b}
 .card ul{margin:0;padding-inline-start:18px}.card li{margin-bottom:6px}
-.c1{background:var(--sun)}.c2{background:#ffd9c7}.c3{background:#c8f1f4}.c4{background:#ffe0e2}
-table{border-collapse:collapse;width:100%}td{padding:5px 0;border-bottom:1px solid #0001}td:first-child{font-weight:800;padding-inline-end:10px;white-space:nowrap}
-.pack{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:8px}
-.pack label{display:flex;gap:10px;align-items:center;min-height:48px;background:var(--card);border-radius:14px;padding:0 14px;cursor:pointer;font-weight:500}
-.pack input{width:22px;height:22px;accent-color:var(--coral)}
-footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.card p{margin:0}
+table{border-collapse:collapse;width:100%}td{padding:6px 0;border-bottom:1px solid var(--line)}td:first-child{font-weight:700;padding-inline-end:10px;white-space:nowrap}
+.pack{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:8px}
+.pack label{display:flex;gap:12px;align-items:center;min-height:50px;border-radius:16px;padding:0 16px;cursor:pointer;font-weight:500;box-shadow:none}
+.pack input{width:20px;height:20px;accent-color:var(--blue)}
+footer{font-size:14px;color:var(--mute)}
 footer ul{columns:2 280px;padding-inline-start:18px}
-.desc{color:var(--mute);font-size:14px}
+
+@media(max-width:900px){.slide{grid-template-columns:1fr}.slide .pic{min-height:0;aspect-ratio:16/9}}
+@media(max-width:760px){
+ .dayrow{grid-template-columns:1fr}.mapbox{position:static}.mapbox .fig{height:200px}.legend{display:none}
+ .sn{grid-template-columns:1fr}
+ .fri .grid2{grid-template-columns:1fr}.fri .big{aspect-ratio:16/10}
+}
 @media(max-width:600px){
  body{font-size:15px}
- .band{padding:24px 0}
- .top{padding-top:14px}
- .prof h1{font-size:30px}
- .stats{gap:16px}.stats b{font-size:19px}
+ .band{padding:28px 0}
+ .prof{grid-template-columns:1fr;border-radius:26px}.av{width:80px}
+ .prof h1{font-size:32px}
+ .stats{gap:18px}.stats b{font-size:21px}
  .bio{font-size:15px}
  .pill{font-size:13px;padding:5px 11px}
- .collage{height:220px;margin-top:16px;border-radius:16px}
- .stories{gap:12px;padding-top:14px}.story{width:68px;font-size:12px}.story .ringd{width:62px;height:62px}
- nav.sticky{position:sticky}nav.sticky a{padding:7px 11px;font-size:14px}
- .phead{margin-bottom:10px}.mini{width:38px;height:38px}
- .mapbox{padding:8px;border-radius:14px}.mapbox .fig{height:170px}.routebtn{padding:8px;margin-top:6px}
- .slide{flex-basis:86%}.slide .pic{aspect-ratio:16/10}
+ .collage{grid-template-columns:1.4fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));height:240px;border-radius:24px}.collage div:first-child{grid-row:span 3}.collage div:nth-child(n+5){display:none}
+ .stories{gap:14px 10px;padding-top:20px}.story{width:72px;font-size:13px}.story .ringd{width:66px;height:66px}
+ .phead{padding:6px 16px 6px 6px}.mini{width:34px;height:34px}.mini b{font-size:14px}
+ .mapbox{padding:8px}.mapbox .fig{height:170px}
  .desc{display:none}
- .say{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5;max-height:calc(4.5em + 16px)}
- .cap{padding:10px 12px 12px;gap:5px}
- .cnav{display:none}.car{align-items:flex-start}
- .fri .big{aspect-ratio:16/10}.fri .price{font-size:30px}
- .ex{gap:3px}.tile .nm{font-size:12px;padding:20px 6px 6px}
+ .say{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ .cap{padding:12px 14px 12px}
+ .fri .price{font-size:30px}
+ .ex{gap:6px}.tile{border-radius:14px}.tile .nm{font-size:11px;inset:auto 4px 4px 4px;padding:4px 6px}
  .card{padding:16px}.card h3{font-size:18px}
 }
+
+/* GREEK ORNAMENT: gold meander key, used as fine lines on glass */
+:root{--key:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='16' viewBox='0 0 20 16'%3E%3Cpath d='M0 1H20M0 15H20M2 15V4H15V12H7V7H11' fill='none' stroke='%23c9a23a' stroke-width='1.6'/%3E%3C/svg%3E")}
+.meander{height:16px;background:var(--key) center/20px 16px repeat-x;opacity:.8;margin:22px 0 0}
+.kick::before{content:"";display:block;width:100px;height:12px;margin-bottom:8px;background:var(--key) right/15px 12px repeat-x;opacity:.9}
+.prof{position:relative;overflow:hidden}
+.prof::after{content:"";position:absolute;inset:auto 0 0 0;height:14px;background:var(--key) center/18px 14px repeat-x;opacity:.55}
+.phead{border-color:color-mix(in srgb,var(--gold) 45%,var(--edge))}
+.fri{background:var(--key) top 14px center/20px 16px repeat-x,var(--key) bottom 14px center/20px 16px repeat-x,url(imgs/nyx.jpg) center/cover,#0b1730}
+footer{background:var(--key) top center/20px 16px repeat-x;padding-top:44px}
+.card{border-top:3px solid color-mix(in srgb,var(--gold) 70%,transparent)}
+
+/* LUXURY SHOPPING GUIDE */
+.lux{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:20px}
+.lx{border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--edge);box-shadow:var(--shadow)}
+.lx.hero{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;background:rgba(9,20,42,.66);color:#fff;border-color:rgba(255,255,255,.16)}
+.lx.hero .k{color:var(--gold)}
+.lx .k{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--blue-ink)}
+.lx h3{font-size:22px}
+.lx p{margin:0;font-size:15px}
+.lx .brands{display:flex;flex-wrap:wrap;gap:6px}
+.lx .brands span{font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.lx.hero .brands span{border-color:rgba(255,255,255,.25)}
+.lx dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:0;font-size:14px}
+.lx dt{font-weight:700;color:var(--mute)}.lx.hero dt{color:#ffffffa8}
+.lx dd{margin:0}
+.lx .tip{font-size:14px;background:var(--blue-soft);border-radius:14px;padding:10px 12px}
+.lx.hero .tip{background:rgba(255,255,255,.1)}
+.hours{margin-top:16px;border-radius:18px;padding:14px 16px;font-size:14px;background:var(--glass2);border:1px solid var(--edge)}
+@media(max-width:760px){.lx.hero{grid-template-columns:1fr}}
+.ai{position:absolute;bottom:12px;left:12px;font-size:11px;font-weight:600;color:#fff;background:rgba(10,18,34,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);padding:2px 8px;border-radius:999px}
+.lxpic{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;margin-bottom:4px}
+
+/* website + map links */
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.lk{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--glass2);color:var(--ink)}
+.lk.site{background:var(--blue);border-color:transparent;color:#fff}
+.lk.site::before{content:"↗"}
+.lk.map::before{content:"⌖"}
+.lx.hero .lk.map,.fri .lk.map{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)}
+.fri .links{margin-top:10px}
+.acts .links{gap:6px}.acts .lk{min-height:34px;padding:5px 12px;font-size:13px}
+dialog .row{flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div id="prog" aria-hidden="true"></div>
 
 <header class="top"><div class="wrap">
   <div class="prof">
@@ -183,13 +268,14 @@ footer ul{columns:2 280px;padding-inline-start:18px}
     <div>
       <div class="handle">@athens.december.26</div>
       <h1>אתונה, 16–19 בדצמבר</h1>
-      <div class="stats"><div><b>4</b><span>ימים</span></div><div><b id="nplaces">30</b><span>מקומות</span></div><div><b>9</b><span>ברים</span></div><div><b>1</b><span>ערב גדול</span></div></div>
-      <p class="bio">16–19 בדצמבר. שופינג בארמו ובקולונקי, ברים מרשימת World’s 50 Best, טברנות עם בוזוקי ופטה בדבש. בחרנו את המקומות הכי מושקעים ומדוברים בעיר: מסעדות מישלן, ברים מרשימת World’s 50 Best וגגות עם נוף לאקרופוליס.</p>
+      <div class="greek">Καλώς ήρθατε στην Αθήνα · Γιάμας!</div>
+      <div class="stats"><div><b>4</b><span>ימים</span></div><div><b id="nplaces">30</b><span>מקומות</span></div><div><b>9</b><span>ברים</span></div><div><b>7</b><span>יעדי שופינג</span></div></div>
+      <p class="bio">ארבעה ימים של שופינג ובילויים. ביום קונים בארמו, בקולונקי וב-Attica, ובלילה יוצאים לברים מרשימת World’s 50 Best ולגגות עם נוף לאקרופוליס המואר. בין לבין: מסעדות מישלן, טברנות עם בוזוקי ופטה בדבש.</p>
       <div class="flights">
         <span class="pill count"><i></i><span id="count">…</span></span>
         <span class="pill"><i></i>רביעי 16.12 · Wizz · 12:50 → 15:10</span>
         <span class="pill s"><i></i>שבת 19.12 · ישראייר · 14:45 → 16:45</span>
-        <span class="pill y"><i></i>Elia Ermou · ארמו 15 · מונית מהשדה חינם</span>
+        <a class="pill y" href="https://www.google.com/maps/search/?api=1&query=Elia%20Ermou%20Athens%20Hotel" target="_blank" rel="noopener" style="text-decoration:none"><i></i>Elia Ermou · ארמו 15 · מונית מהשדה חינם ⌖</a>
       </div>
     </div>
   </div>
@@ -200,36 +286,108 @@ footer ul{columns:2 280px;padding-inline-start:18px}
     <div><img src="imgs/brettos.jpg" alt=""><span>Brettos</span></div>
     <div><img src="imgs/attica.jpg" alt=""><span>Attica</span></div>
   </div>
+  <div class="meander" aria-hidden="true"></div>
   <div class="stories scroll" id="stories"></div>
 </div></header>
 
-<nav class="sticky" aria-label="ניווט"><div class="scroll">
-  <a href="#day1">רביעי</a><a href="#day2">חמישי</a><a href="#day3">שישי</a><a href="#day4">שבת</a><a href="#friday">הערב הגדול</a><a href="#explore">כל המקומות</a><a href="#tips">טיפים</a><a href="#pack">מה לארוז</a>
-</div></nav>
+
+<section class="band" id="shop"><div class="wrap">
+  <span class="kick">Shopping &amp; nightlife</span><h2>שופינג ובילויים</h2>
+  <p class="note">כל החנויות והברים של הטיול במקום אחד, עם היום והשעה שבהם הם בתוכנית. לחיצה פותחת פרטים, ציון ושעות.</p>
+  <div class="sn">
+    <div class="snc shop"><span class="kick">ביום</span><h3>איפה קונים</h3><ul class="snl" id="shoplist"></ul></div>
+    <div class="snc night"><span class="kick">בלילה</span><h3>איפה יוצאים</h3><ul class="snl" id="nightlist"></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="luxe"><div class="wrap">
+  <span class="kick">Luxury shopping guide</span>
+  <h2>שופינג ברמה: בעיר ומחוצה לה</h2>
+  <p class="note">רוב הקניות הטובות נמצאות במרכז, במרחק הליכה מהמלון. מחוץ לעיר יש אאוטלט מעצבים אחד, קניונים יוקרתיים בצפון ושדרות בוטיקים לחוף הים, וכדאי לבחור אחד מהם.</p>
+  <div class="lux">
+    <article class="lx hero">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="lxpic"><img src="imgs/gen-outlet.jpg" alt="McArthurGlen Designer Outlet" loading="lazy"><span class="ai">הדמיה</span></div>
+        <span class="k">בחמישי בבוקר · האאוטלט · 25 ק״מ מזרחה</span>
+        <h3>McArthurGlen Designer Outlet Athens</h3>
+        <p>האאוטלט המעצבים היחיד ביוון, בספאטה, 15 דקות מהשדה. יש בו מעל 100 בוטיקים בהנחות של 35%–70% כל השנה, ברחוב פתוח בסגנון ניאו-קלאסי.</p>
+        <div class="brands"><span>Polo Ralph Lauren</span><span>Salvatore Ferragamo</span><span>BOSS</span><span>Guess</span><span>Diesel</span><span>Nike</span><span>Adidas</span><span>Swarovski</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <dl>
+          <dt>שעות</dt><dd>שני–שישי 10:00–21:00 · שבת 10:00–20:00 · ראשון סגור</dd>
+          <dt>מונית</dt><dd>כ-30 דקות מהמלון</dd>
+          <dt>תחבורה ציבורית</dt><dd>מטרו קו 3 לתחנת Doukissis Plakentias, ומשם שאטל חינם של האאוטלט (בימי חול, פעם בשעה)</dd>
+          <dt>כמה זמן</dt><dd>3–4 שעות</dd>
+        </dl>
+        <div class="tip"><b>Tax Free:</b> ישראלים לא תושבי האיחוד ולכן זכאים להחזר מע״מ על קנייה מעל 50 € בחנות. מבקשים קבלת Tax Refund בקופה, ומחתימים במכס בשדה לפני הצ׳ק-אין.</div>
+        <div class="links"><a class="lk site" href="https://inte-outlets.mcarthurglen.com/en/outlets/gr/designer-outlet-athens/about-us" target="_blank" rel="noopener">אתר</a><a class="lk map" href="https://www.google.com/maps/search/?api=1&query=McArthurGlen%20Designer%20Outlet%20Athens%20Spata" target="_blank" rel="noopener">מפה</a></div>
+        <div class="tip">רוב המתחם פתוח לאוויר, אז כדאי נעליים נוחות ומעיל. בימי חול פחות עמוס מאשר בסוף השבוע.</div>
+      </div>
+    </article>
+    <article class="lx">
+      <span class="k">בעיר · 5 דקות הליכה</span>
+      <h3>Voukourestiou וקולונקי</h3>
+      <p>רחוב היוקרה של אתונה, שמחבר בין סינטגמה לקולונקי. ממנו ממשיכים לבוטיקים ברחובות Skoufa, Tsakalof ו-Anagnostopoulou.</p>
+      <div class="brands"><span>Louis Vuitton</span><span>Dior</span><span>Prada</span><span>Hermès</span><span>Burberry</span><span>Gucci</span></div>
+      <dl><dt>שעות</dt><dd>Louis Vuitton (Voukourestiou 19): שני–שישי 10:00–20:30, שבת 10:00–20:00</dd></dl>
+      <div class="links"><a class="lk site" href="https://eu.louisvuitton.com/eng-e1/point-of-sale/greece/louis-vuitton-athenes" target="_blank" rel="noopener">Louis Vuitton</a><a class="lk site" href="https://www.luisaworld.com" target="_blank" rel="noopener">Luisa World</a><a class="lk map" href="https://www.google.com/maps/search/?api=1&query=Voukourestiou%20Street%20Athens" target="_blank" rel="noopener">מפה</a></div>
+    </article>
+    <article class="lx">
+      <span class="k">מעצבים יוונים · בעיר</span>
+      <h3>הדבר היווני האמיתי</h3>
+      <p>מה שאין בתל אביב ואין באאוטלט. <b>Zeus+Dione</b> (Voukourestiou 6) הוא בית אופנה יווני בהשראת המיתולוגיה. ב-<b>Aesthet</b> בקולונקי יש מבחר של מותגי יוקרה יווניים במקום אחד, כמו תכשיטי Lalaounis ו-Ancient Greek Sandals. ל-<b>Ancient Greek Sandals</b> יש גם חנות דגל ליד סינטגמה.</p>
+      <div class="brands"><span>Zeus+Dione</span><span>Lalaounis</span><span>Ancient Greek Sandals</span><span>Daphne Valente</span></div>
+      <div class="links"><a class="lk site" href="https://zeusndione.com/en/flagship-store" target="_blank" rel="noopener">Zeus+Dione</a><a class="lk site" href="https://aesthet.com" target="_blank" rel="noopener">Aesthet</a><a class="lk site" href="https://www.ancient-greek-sandals.com" target="_blank" rel="noopener">Ancient Greek Sandals</a><a class="lk map" href="https://www.google.com/maps/search/?api=1&query=Zeus%2BDione%20Voukourestiou%206%20Athens" target="_blank" rel="noopener">מפה: Zeus+Dione</a><a class="lk map" href="https://www.google.com/maps/search/?api=1&query=Aesthet%20Valaoritou%2015%20Athens" target="_blank" rel="noopener">מפה: Aesthet</a><a class="lk map" href="https://www.google.com/maps/search/?api=1&query=Ancient%20Greek%20Sandals%20Kolokotroni%201%20Athens" target="_blank" rel="noopener">מפה: Sandals</a></div>
+    </article>
+    <article class="lx">
+      <span class="k">צפון העיר · כ-20 דקות</span>
+      <h3>Golden Hall ו-The Mall Athens</h3>
+      <p>שני הקניונים הגדולים במרוסי, צמודים זה לזה. Golden Hall הוא קניון היוקרה של אתונה, והוא חודש ב-2025. יש בו קומת אוכל עם יותר מ-16 מסעדות גורמה.</p>
+      <dl><dt>שעות</dt><dd>שני–שישי 10:00–21:00 · שבת 10:00–20:00</dd><dt>הגעה</dt><dd>מונית, או מטרו קו 1 לתחנת Neratziotissa ומשם שאטל ל-Golden Hall</dd></dl>
+      <div class="links"><a class="lk site" href="https://goldenhall.gr/en/center-info" target="_blank" rel="noopener">אתר</a><a class="lk map" href="https://www.google.com/maps/search/?api=1&query=Golden%20Hall%20Athens%20Marousi" target="_blank" rel="noopener">מפה: Golden Hall</a><a class="lk map" href="https://www.google.com/maps/search/?api=1&query=The%20Mall%20Athens%20Marousi" target="_blank" rel="noopener">מפה: The Mall</a></div>
+    </article>
+    <article class="lx">
+      <span class="k">צפון · אפשר לשלב עם Golden Hall</span>
+      <h3>קיפיסיה</h3>
+      <p>פרבר ירוק ויוקרתי עם בוטיקים ברחובות Kassaveti ו-Levidou, בין עצי דולב עתיקים. הוא ידוע במיוחד בחנויות הנעליים שלו.</p>
+      <div class="links"><a class="lk map" href="https://www.google.com/maps/search/?api=1&query=Kassaveti%20Street%20Kifissia" target="_blank" rel="noopener">מפה</a></div>
+    </article>
+    <article class="lx">
+      <span class="k">הריביירה · כ-30 דקות</span>
+      <h3>גליפדה ו-Astir Marina</h3>
+      <p>בגליפדה יש רחוב קניות פתוח ארוך ליד הים, מלא בוטיקים של מעצבים יוונים ובינלאומיים. ממשיכים ל-Astir Marina בוולגמני, שבו יש בוטיק Louis Vuitton שפתוח כל יום 11:00–21:00. אפשר לסגור את היום בארוחת דגים מול הים.</p>
+      <div class="links"><a class="lk site" href="https://uk.louisvuitton.com/eng-gb/point-of-sale/greece/louis-vuitton-astir" target="_blank" rel="noopener">Louis Vuitton Astir</a><a class="lk map" href="https://www.google.com/maps/search/?api=1&query=Metaxa%20Street%20Glyfada" target="_blank" rel="noopener">מפה: גליפדה</a><a class="lk map" href="https://www.google.com/maps/search/?api=1&query=Astir%20Marina%20Vouliagmeni" target="_blank" rel="noopener">מפה: Astir Marina</a></div>
+    </article>
+  </div>
+  <div class="hours"><b>שעות חג:</b> איגוד הסוחרים של אתונה ממליץ על שעות מורחבות בתאריכים שלנו. ברביעי עד שישי (16–18.12) החנויות פתוחות 09:00–21:00, ובשבת 19.12 עד 18:00. ההמלצה לא מחייבת, וכל חנות קובעת לעצמה.</div>
+</div></section>
 
 <main id="days"></main>
 
 <section class="band fri" id="friday"><div class="wrap grid2">
   <div class="big"><img src="imgs/nyx.jpg" alt="NYX Rooftop"></div>
-  <div>
+  <div class="txtcol">
+    <span class="kick">שישי 18.12 · הערב הגדול</span>
     <h2>ערב שישי: NYX על הגג</h2>
     <p>מסעדה יפנית על הגג של מלון Academias, עם נוף ישיר לאקרופוליס המואר. ציון 4.6 בגוגל מכ-1,050 ביקורות. מבקרים מתארים ערב מושלם לאירוע מיוחד: הסשימי והניגירי מקבלים את רוב השבחים, וגם הקינוח שמוכן ליד השולחן.</p>
     <div class="price">20:30 · Omirou 19</div>
     <p>10 דקות הליכה מהמלון. פתוח עד 01:00. רמת מחיר גבוהה (€€€€). <b>להזמין מראש</b> ולבקש שולחן ארוך ליד המעקה. טלפון: <span dir="ltr">+30 698 151 8000</span></p>
-    <div class="alt"><b>גיבוי: Frankie בקולונקי</b>איטלקית חמה ואלגנטית, 4.7 בגוגל מכ-4,400 ביקורות. מסתדרת בקלות עם קבוצות גדולות. €€</div>
+    <div class="links"><a class="lk site" href="https://www.marriott.com/en-us/hotels/athak-academias-hotel-autograph-collection/dining" target="_blank" rel="noopener">אתר</a><a class="lk map" href="https://www.google.com/maps/search/?api=1&query=NYX%20Rooftop%20Omirou%2019%20Athens" target="_blank" rel="noopener">מפה</a></div>
+    <div class="alt"><b>גיבוי: Frankie בקולונקי</b>איטלקית חמה ואלגנטית, 4.7 בגוגל מכ-4,400 ביקורות. מסתדרת בקלות עם קבוצות גדולות. €€<div class="links"><a class="lk site" href="https://frankierestaurant.gr/en/kolonaki/our-story" target="_blank" rel="noopener">אתר</a><a class="lk map" href="https://www.google.com/maps/search/?api=1&query=Frankie%20Skoufa%2042%20Athens" target="_blank" rel="noopener">מפה</a></div></div>
     <div class="alt"><b>אחרי הארוחה</b>Baba au Rum או The Clumsies, שניהם ברשימת World’s 50 Best ופתוחים עד מאוחר.</div>
   </div>
 </div></section>
 
 <section class="band" id="explore"><div class="wrap">
-  <h2>כל המקומות</h2>
+  <span class="kick">Explore</span><h2>כל המקומות</h2>
   <p class="note">לחיצה על תמונה פותחת תיאור מלא, ציון, מה אומרים בביקורות ושעות פתיחה.</p>
   <div class="chips scroll" id="chips"></div>
   <div class="ex" id="ex"></div>
 </div></section>
 
-<section class="band" id="tips" style="background:var(--card)"><div class="wrap">
-  <h2 style="margin-bottom:18px">הייליטס: מה כדאי לדעת</h2>
+<section class="band" id="tips"><div class="wrap">
+  <span class="kick">Tips</span><h2 style="margin-bottom:18px">הייליטס: מה כדאי לדעת</h2>
   <div class="hl">
     <div class="card c1"><h3>ככה מזמינים בטברנה</h3><ul>
       <li>מזמינים מזזים לאמצע ומשתפים, ומנה עיקרית אחת לכל זוג.</li>
@@ -250,7 +408,7 @@ footer ul{columns:2 280px;padding-inline-start:18px}
       <li>הלוך: יש לכם מונית חינם מהשדה למלון, כ-35–45 דקות.</li>
       <li>חזור: מטרו קו 3 מסינטגמה לשדה, כ-40 דקות ו-9 € לאדם, או מונית.</li>
       <li>במרכז הכל בהליכה. לליקבטוס ולפיראוס לוקחים מונית.</li></ul></div>
-    <div class="card" style="background:#1f7a4d;color:#fff"><h3>כריסמס בעיר</h3><p style="margin:0">העץ הגדול בסינטגמה, שלוש דקות מהמלון, ואורות ארמו לכל אורכה. ב-Pedion tou Areos, הפארק הגדול של אתונה, פועל כל דצמבר כפר כריסמס חינמי עם במות מוזיקה, החלקה על הקרח ואוכל. בשנה שעברה הוא היה פתוח בימי חול 16:30–22:00. מונית של 10 דקות.</p></div>
+    <div class="card c5"><h3>כריסמס בעיר</h3><p style="margin:0">העץ הגדול בסינטגמה, שלוש דקות מהמלון, ואורות ארמו לכל אורכה. ב-Pedion tou Areos, הפארק הגדול של אתונה, פועל כל דצמבר כפר כריסמס חינמי עם במות מוזיקה, החלקה על הקרח ואוכל. בשנה שעברה הוא היה פתוח בימי חול 16:30–22:00. מונית של 10 דקות.</p></div>
     <div class="card c3"><h3>מילים ביוונית</h3><table><tbody>
       <tr><td>יאסאס</td><td>שלום</td></tr><tr><td>אפכריסטו</td><td>תודה</td></tr>
       <tr><td>יאמאס!</td><td>לחיים!</td></tr><tr><td>נה / אוחי</td><td>כן / לא</td></tr></tbody></table></div>
@@ -258,7 +416,7 @@ footer ul{columns:2 280px;padding-inline-start:18px}
 </div></section>
 
 <section class="band" id="pack"><div class="wrap">
-  <h2>מה לארוז</h2>
+  <span class="kick">Packing</span><h2>מה לארוז</h2>
   <p class="note">בדצמבר ביום יש בערך 13–16 מעלות ובערב 8–10, עם סיכוי לגשם. מתלבשים בשכבות, ובשישי מתגנדרים. הסימונים נשמרים בטלפון.</p>
   <ul class="pack" id="packlist"></ul>
 </div></section>
@@ -269,8 +427,15 @@ footer ul{columns:2 280px;padding-inline-start:18px}
     <li><a href="https://www.instagram.com/p/DfPEGiSIDEN/">ushaka.official · 10 דברים לעשות באתונה בחורף</a></li>
     <li><a href="https://www.instagram.com/reel/DXrdJMNDEU4/">nadavbornstein · 48 שעות באתונה</a></li>
     <li><a href="https://www.instagram.com/reel/DMNbI8UIU8J/">travelsinbetween · מסלול 3 ימים</a></li>
-    <li>תמונות, ציונים, שעות פתיחה ותקציר הביקורות: Google Maps, נובמבר 2026</li>
+    <li>תמונות, ציונים, שעות פתיחה ותקציר הביקורות: Google Maps, נובמבר 2026. תמונות שמסומנות "הדמיה" נוצרו ב-AI להמחשה.</li>
     <li><a href="https://taxitoathens.com/athens-airport-metro-guide/">Athens Airport Metro 2026</a></li>
+    <li><a href="https://inte-outlets.mcarthurglen.com/en/outlets/gr/designer-outlet-athens/about-us">McArthurGlen Designer Outlet Athens</a></li>
+    <li><a href="https://www.grecomap.com/catalog/mcarthurglen">Grecomap · McArthurGlen Athens</a></li>
+    <li><a href="https://www.odigostoupoliti.eu/christougenna-2026-eortastiko-orario-leitourgias-ton-emporikon-katastimaton-stin-athina/">שעות חג 2026, איגוד הסוחרים של אתונה</a></li>
+    <li><a href="https://www.fodors.com/world/europe/greece/athens/things-to-do/shopping">Fodor's · Shopping in Athens</a></li>
+    <li><a href="https://www.discovergreece.com/travel-ideas/cover-story/17-greek-designers-most-chic-shopping-athens">Discover Greece · Greek designers</a></li>
+    <li><a href="https://goldenhall.gr/en/center-info">Golden Hall</a></li>
+    <li><a href="https://www.visitgreece.gr/experiences/leisure/shopping/athens-for-shopping-lovers/">Visit Greece · Athens for shopping lovers</a></li>
   </ul>
   <p>טיוטה 3 לאישור. תקציר הביקורות נכתב במילים שלנו על סמך הביקורות בגוגל.</p>
 </div></footer>
@@ -326,26 +491,37 @@ const P={
 const HOTEL=[37.97583,23.73186];
 const SYN=[37.97550,23.73480];
 const hasImg=k=>k!=='karamanlidika';
-const pic=k=>hasImg(k)?`<img src="imgs/${k}.jpg" alt="${P[k][0]}" loading="lazy">`:`<div class="ph">${P[k][0]}</div>`;
+const pic=k=>hasImg(k)?`<img src="imgs/${k}.jpg" alt="${P[k][0]}" loading="lazy">`:`<img src="imgs/gen-deli.jpg" alt="${P[k][0]}" loading="lazy">`;
 const stars=r=>'★'.repeat(Math.round(r))+'☆'.repeat(5-Math.round(r));
 const fmt=n=>n.toLocaleString('he-IL');
 const gmap=k=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(P[k][0]+' Athens');
+const WEB={"karamanlidika": "https://www.karamanlidika.gr/en/", "gbroof": "https://www.gbroofgarden.gr/", "spondi": "https://spondi.gr", "hytra": "https://hytra.gr", "birdman": "https://birdman.gr", "nyx": "https://www.marriott.com/en-us/hotels/athak-academias-hotel-autograph-collection/dining", "frankie": "https://frankierestaurant.gr/en/kolonaki/our-story", "kuzina": "https://kuzina.gr", "littlekook": "https://littlekook.gr", "taf": "http://www.cafetaf.gr/", "alexanders": "https://www.gbroofgarden.gr/more-venues", "line": "https://lineathens.gr", "clumsies": "https://theclumsies.gr/", "babaaurum": "https://babaaurum.com", "brettos": "https://brettosplaka.com", "attica": "https://www.atticadps.gr", "luisa": "https://www.luisaworld.com"};
+const gq=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const lk=(u,t,c)=>`<a class="lk ${c}" href="${u}" target="_blank" rel="noopener">${t}</a>`;
+const plinks=k=>`<div class="links">${WEB[k]?lk(WEB[k],'אתר','site'):''}${lk(gmap(k),'מפה','map')}</div>`;
+const XL={taxi:[null,'Athens International Airport'],outlet:['https://inte-outlets.mcarthurglen.com/en/outlets/gr/designer-outlet-athens/about-us','McArthurGlen Designer Outlet Athens'],shop:['https://inte-outlets.mcarthurglen.com/en/outlets/gr/designer-outlet-athens/about-us','McArthurGlen Designer Outlet Athens'],ermou:[null,'Ermou Street Athens'],checkout:[null,'Elia Ermou Athens Hotel'],airport:['https://www.aia.gr/en/traveller/transportation-airport/public-transportation-airport','Athens International Airport']};
+const xlinks=key=>{const v=XL[key];if(!v)return '';return `<div class="links">${v[0]?lk(v[0],'אתר','site'):''}${lk(gq(v[1]),'מפה','map')}</div>`};
+const SHOP=[[null,'McArthurGlen Outlet','100+ בוטיקים · 35%–70% הנחה','חמישי 10:00','outlet'],[null,'ארמו','רשתות ומותגים, דקה מהמלון · עד 21:00','רביעי 17:00','shop'],['attica','Attica','כלבו של כמה קומות · Tax Free בקומה 5','שישי 12:00'],['tephra','Tephra','אופנת מעצבים ברחוב Voukourestiou','חמישי 18:00'],['luisa','Luisa World','מותגי יוקרה בקולונקי','חמישי 18:00'],['kombologadiko','Kombologadiko','קומבולוי, המתנה היוונית האמיתית','חמישי 18:00'],['flea','מונסטיראקי','עור, סנדלים, וינטג׳ ומזכרות','חמישי 15:00'],['forgetmenot','Forget Me Not','מזכרות עיצוביות בפלאקה','שבת 10:00']];
+const NIGHT=[['noel','Noel','בר כריסמס פרחוני','רביעי 19:45'],['babaaurum','Baba au Rum','World’s 50 Best · רום וטיקי','רביעי 23:00'],['couleur','Couleur Locale','גג מול האקרופוליס','חמישי 15:00'],['clumsies','The Clumsies','World’s 50 Best · קוקטיילים','חמישי 23:30'],['alexanders','Alexander’s Lounge','קוקטיילים בגרנד ברטאן','שישי 19:00'],['nyx','NYX Rooftop','הערב הגדול על הגג','שישי 20:30'],['line','Line','מקום 5 ב-World’s 50 Best','שישי 23:30'],['galaxy','Galaxy Bar','בר קלאסי, 4 דקות מהמלון','בונוס'],['brettos','Brettos','ליקרים תוצרת בית בפלאקה','בונוס'],['stoukorre','Stou Korre','טברנה עם להקה וריקודים','בונוס']];
+const snrow=([k,t,s,w,g])=>{const th=`<span class="th">${k?pic(k):`<img src="imgs/gen-${g}.jpg" alt="">`}</span><span><b>${t}</b><small>${s}</small></span><span class="when">${w}</span>`;return `<li>${k?`<button data-sheet="${k}">${th}</button>`:`<div class="rowx">${th}</div>`}</li>`};
+document.getElementById('shoplist').innerHTML=SHOP.map(snrow).join('');
+document.getElementById('nightlist').innerHTML=NIGHT.map(snrow).join('');
 
 // day items: [time, key|null, title, text, color?, tag?]
 const days=[
  {id:'day1',s:'רביעי',t:'רביעי 16.12 · נחיתה, ארמו וברים',sub:'נחיתה 15:10 · מונית חינם למלון',it:[
-  ['15:10',null,'נחיתה ומונית חינם למלון','המונית מחכה בשדה. הנסיעה לארמו 15 לוקחת בערך 35–45 דקות.','#0aa5b8'],
-  ['17:00',null,'ארמו ועץ הכריסמס','סיבוב שופינג ראשון במדרחוב המקושט, עד העץ הגדול בסינטגמה. החנויות פתוחות עד 21:00.','#1f7a4d','שופינג'],
+  ['15:10',null,'נחיתה ומונית חינם למלון','המונית מחכה בשדה. הנסיעה לארמו 15 לוקחת בערך 35–45 דקות.','taxi'],
+  ['17:00',null,'ארמו ועץ הכריסמס','סיבוב שופינג ראשון במדרחוב המקושט, עד העץ הגדול בסינטגמה. החנויות פתוחות עד 21:00.','ermou','שופינג'],
   ['18:30','gbroof','דרינק פתיחה ב-GB Roof Garden','על גג גרנד ברטאן, דקתיים מהמלון, מול האקרופוליס המואר.','','פיין'],
   ['19:45','noel','Noel בגרסת כריסמס','בר החג הכי שמח בעיר, 5 דקות ברגל.'],
   ['21:00','birdman','ערב ב-Birdman','יפני תוסס עם DJ. כדאי להזמין יאקיטורי, טרטר ואגיו וקטסו איבריקו. להזמין מקום מראש.'],
   ['23:00','babaaurum','Baba au Rum','קוקטייל מרשימת World’s 50 Best, שתי דקות מהמסעדה.','','לילה']]},
- {id:'day2',s:'חמישי',t:'חמישי 17.12 · שופינג, שוק ושקיעה',sub:'השקיעה בערך ב-17:10',it:[
-  ['08:30','overoll','קרואסונים ב-Overoll','ארוחת בוקר מצטלמת, ומשם ישר לשופינג.'],
-  ['09:30',null,'שופינג בוקר בארמו','לפני שהמדרחוב מתמלא: רשתות ומותגים בינלאומיים, ובסמטאות שלידו סנדלי עור ותכשיטים יווניים. דקה מהמלון.','#ff4f5a','שופינג'],
-  ['12:00','kosta','צהריים: Kosta','סובלאקי בעמידה בכיכר אגיה אירני.'],
-  ['13:00','flea','שופינג במונסטיראקי','עור, סנדלים, וינטג׳ ומזכרות בסמטאות.','','שופינג'],
-  ['14:30','couleur','דרינק עם נוף ב-Couleur Locale','בר-גג מול האקרופוליס, ממש מעל השוק.'],
+ {id:'day2',s:'חמישי',t:'חמישי 17.12 · אאוטלט, קולונקי ושקיעה',sub:'השקיעה בערך ב-17:10',it:[
+  ['08:30','overoll','קרואסונים ב-Overoll','ארוחת בוקר מהירה, ויוצאים לאאוטלט.'],
+  ['09:30',null,'מונית לאאוטלט','כ-30 דקות לספאטה. אפשר לבקש מהקבלה להזמין מונית, או לנסוע במטרו קו 3 עד Doukissis Plakentias ומשם בשאטל החינמי של האאוטלט.','shop'],
+  ['10:00',null,'McArthurGlen Designer Outlet','מעל 100 בוטיקים בהנחות של 35%–70%: Polo Ralph Lauren, Ferragamo, BOSS ועוד. בכל קנייה מעל 50 € מבקשים קבלת Tax Refund.','outlet','שופינג'],
+  ['14:15','kosta','חוזרים לעיר: צהריים ב-Kosta','סובלאקי בעמידה בכיכר אגיה אירני.'],
+  ['15:00','couleur','דרינק עם נוף ב-Couleur Locale','בר-גג מול האקרופוליס, ממש מעל שוק הפשפשים. אפשר לעשות סיבוב קצר בשוק לפני העלייה לגג.'],
   ['16:15','lycabettus','שקיעה בליקבטוס','מונית לרחוב Aristippou, ומשם פוניקולר למעלה.','','שקיעה'],
   ['18:00','tephra','שופינג יוקרה בקולונקי','רחוב Voukourestiou: Tephra, Luisa World ו-Kombologadiko למתנה יוונית אמיתית.','','שופינג'],
   ['21:00','spondi','ארוחת מישלן ב-Spondi','תפריט טעימות במסעדת השף הוותיקה של אתונה. 10 דקות במונית. להזמין מראש.','','פיין'],
@@ -363,8 +539,8 @@ const days=[
   ['08:30','elysium','ארוחת בוקר על הגג','בופה מול האקרופוליס.'],
   ['09:30','proof','קפה ב-Proof','לחמניית הל לדרך.'],
   ['10:00','forgetmenot','מזכרות אחרונות','Forget Me Not בפלאקה: מתנות עיצוביות.','','שופינג'],
-  ['11:00',null,'צ׳ק-אאוט','משאירים מזוודות בקבלה אם צריך.','#ff9a1f'],
-  ['11:45',null,'יוצאים לשדה','מטרו מסינטגמה, כ-40 דקות ו-9 € לאדם, או מונית. להגיע שעתיים לפני הטיסה.','#ff4f5a']]}
+  ['11:00',null,'צ׳ק-אאוט','משאירים מזוודות בקבלה אם צריך.','checkout'],
+  ['11:45',null,'יוצאים לשדה','מטרו מסינטגמה, כ-40 דקות ו-9 € לאדם, או מונית. להגיע שעתיים לפני הטיסה.','airport']]}
 ];
 
 let done={};try{done=JSON.parse(localStorage.getItem('ath3')||'{}')}catch(e){}
@@ -372,17 +548,17 @@ const save=()=>{try{localStorage.setItem('ath3',JSON.stringify(done))}catch(e){}
 const heart='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.2 1.7-2 3.2-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>';
 
 document.getElementById('nplaces').textContent=Object.keys(P).length;
-document.getElementById('stories').innerHTML=days.map(d=>{const k=d.it.find(x=>x[1]&&hasImg(x[1]))[1];return `<a class="story" href="#${d.id}"><div class="ringd"><img src="imgs/${k}.jpg" alt=""></div>${d.s}</a>`}).join('')+`<a class="story" href="#friday"><div class="ringd"><img src="imgs/nyx.jpg" alt=""></div>הערב הגדול</a><a class="story" href="#explore"><div class="ringd"><img src="imgs/babaaurum.jpg" alt=""></div>ברים</a><a class="story" href="#explore"><div class="ringd"><img src="imgs/attica.jpg" alt=""></div>שופינג</a>`;
+document.getElementById('stories').innerHTML=`<a class="story" href="#luxe"><div class="ringd"><img src="imgs/attica.jpg" alt=""></div>שופינג</a><a class="story" href="#shop"><div class="ringd"><img src="imgs/clumsies.jpg" alt=""></div>בילויים</a>`+days.map(d=>{const k=d.it.find(x=>x[1]&&hasImg(x[1]))[1];return `<a class="story" href="#${d.id}"><div class="ringd"><img src="imgs/${k}.jpg" alt=""></div>${d.s}</a>`}).join('')+`<a class="story" href="#friday"><div class="ringd"><img src="imgs/nyx.jpg" alt=""></div>הערב הגדול</a><a class="story" href="#explore"><div class="ringd"><img src="imgs/babaaurum.jpg" alt=""></div>כל המקומות</a>`;
 
 const pts=d=>d.it.map((x,i)=>x[1]?{n:0,i,k:x[1],t:x[0],ll:[P[x[1]][8],P[x[1]][9]],name:P[x[1]][0]}:null).filter(Boolean).filter((p,j,a)=>a.findIndex(q=>q.k===p.k)===j).map((p,j)=>(p.n=j+1,p));
 const card=(d,di,x,i)=>{const id=d.id+'-'+i,on=!!done[id],k=x[1];
  const num=k?pts(d).find(p=>p.k===k):null;
- const ph=k?pic(k):`<div class="txt" style="background:${x[4]}">${x[2]}</div>`;
+ const ph=k?pic(k):`<img src="imgs/gen-${x[4]}.jpg" alt="${x[2]}" loading="lazy"><span class="ai">הדמיה</span>`;
  const info=k?`<div class="rate"><span class="stars">${stars(P[k][3])}</span><b>${P[k][3]}</b><span>${fmt(P[k][4])} ביקורות בגוגל</span>${P[k][11]?`<span>· ${P[k][11]}</span>`:''}</div>
   <p>${x[3]}</p><p class="desc">${P[k][2]}</p>
   <div class="say"><strong>בביקורות: </strong>${P[k][5]}</div>
   <div class="meta"><span>${P[k][6]}</span><span>${P[k][7]}</span><span>המלצה: ${P[k][10]}</span></div>`:`<p>${x[3]}</p>`;
- return `<article class="slide" id="s-${id}"><div class="pic">${ph}<span class="time">${x[0]}</span>${x[5]?`<span class="tag">${x[5]}</span>`:''}${num?`<span class="num">${num.n}</span>`:''}</div><div class="cap"><h3>${x[2]}</h3>${info}<div class="acts"><button class="heart" data-k="${id}" aria-pressed="${on}" aria-label="סמנו שעשינו">${heart}</button>${k?`<a class="maplink" href="${gmap(k)}">פתיחה בגוגל מפות</a>`:''}</div></div></article>`};
+ return `<article class="slide" id="s-${id}"><div class="pic">${ph}<span class="time">${x[0]}</span>${x[5]?`<span class="tag${x[5]==='שופינג'?' shopt':''}">${x[5]}</span>`:''}${num?`<span class="num">${num.n}</span>`:''}</div><div class="cap"><h3>${x[2]}</h3>${info}<div class="acts"><button class="heart" data-k="${id}" aria-pressed="${on}" aria-label="סמנו שעשינו">${heart}</button>${k?plinks(k):xlinks(x[4])}</div></div></article>`};
 
 document.getElementById('days').innerHTML=days.map((d,di)=>{const p=pts(d);
  const route='https://www.google.com/maps/dir/?api=1&travelmode=walking&origin='+HOTEL.join(',')+'&destination='+p[p.length-1].ll.join(',')+(p.length>1?'&waypoints='+encodeURIComponent(p.slice(0,-1).map(q=>q.ll.join(',')).join('|')):'');
@@ -392,8 +568,7 @@ document.getElementById('days').innerHTML=days.map((d,di)=>{const p=pts(d);
   <div class="mapbox"><div class="fig"><svg id="map${di}" role="img" aria-label="מפת המסלול של ${d.s}"></svg></div>
    <ol class="legend">${p.map(q=>`<li><button data-go="s-${d.id}-${q.i}"><span class="n">${q.n}</span><span class="tm">${q.t}</span><span>${q.name}</span></button></li>`).join('')}</ol>
    <a class="routebtn" href="${route}">כל המסלול בגוגל מפות</a></div>
-  <div><div class="car" id="car${di}">${d.it.map((x,i)=>card(d,di,x,i)).join('')}</div>
-   <div class="cnav"><button data-c="car${di}" data-d="1" aria-label="הקודם">→</button><button data-c="car${di}" data-d="-1" aria-label="הבא">←</button></div></div>
+  <div><div class="car" id="car${di}">${d.it.map((x,i)=>card(d,di,x,i)).join('')}</div></div>
  </div></div></section>`}).join('');
 
 function drawMaps(){days.forEach((d,di)=>{const s=document.getElementById('map'+di);if(!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W)return;
@@ -410,23 +585,25 @@ function drawMaps(){days.forEach((d,di)=>{const s=document.getElementById('map'+
  s.innerHTML=g})}
 const ro=new ResizeObserver(drawMaps);document.querySelectorAll('.mapbox .fig').forEach(f=>ro.observe(f));drawMaps();
 
-const go=id=>{const el=document.getElementById(id);if(el){el.scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'})}};
+const go=id=>{const el=document.getElementById(id);if(el){el.scrollIntoView({behavior:'smooth',block:'center'})}};
 document.addEventListener('click',e=>{
  const h=e.target.closest('.heart');if(h){const k=h.dataset.k;done[k]=!done[k];save();h.setAttribute('aria-pressed',!!done[k]);return}
  const n=e.target.closest('.cnav button');if(n){const c=document.getElementById(n.dataset.c);c.scrollBy({left:n.dataset.d*c.clientWidth*.8,behavior:'smooth'});return}
  const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);
 });
 
-const cats=['הכל',...new Set(Object.values(P).map(p=>p[1]))];let cur='הכל';
+const cats=['הכל',...new Set(['שופינג','ברים',...Object.values(P).map(p=>p[1])])];let cur='הכל';
 const chips=document.getElementById('chips'),ex=document.getElementById('ex');
 function draw(){chips.innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join('');
  ex.innerHTML=Object.keys(P).filter(k=>cur==='הכל'||P[k][1]===cur).map(k=>`<button class="tile" data-k="${k}">${pic(k)}<span class="rt">★ ${P[k][3]}</span><span class="nm">${P[k][0]}</span></button>`).join('')}
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){cur=b.dataset.c;draw()}});draw();
 const dlg=document.getElementById('sheet');
-ex.addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;const k=t.dataset.k,p=P[k];
+const openSheet=k=>{const p=P[k];
  document.getElementById('spic').innerHTML=pic(k);
- document.getElementById('sin').innerHTML=`<h3>${p[0]}</h3><div class="rate"><span class="stars">${stars(p[3])}</span><b>${p[3]}</b><span>${fmt(p[4])} ביקורות בגוגל</span>${p[11]?`<span>· ${p[11]}</span>`:''}</div><p>${p[2]}</p><div class="say"><strong>בביקורות: </strong>${p[5]}</div><div class="meta"><span>${p[1]}</span><span>${p[6]}</span><span>${p[7]}</span><span>המלצה: ${p[10]}</span></div><div class="row"><a class="btn" href="${gmap(k)}">פתיחה בגוגל מפות</a><button class="btn o" id="sclose">סגירה</button></div>`;
- try{dlg.showModal()}catch(err){dlg.setAttribute('open','')}});
+ document.getElementById('sin').innerHTML=`<h3>${p[0]}</h3><div class="rate"><span class="stars">${stars(p[3])}</span><b>${p[3]}</b><span>${fmt(p[4])} ביקורות בגוגל</span>${p[11]?`<span>· ${p[11]}</span>`:''}</div><p>${p[2]}</p><div class="say"><strong>בביקורות: </strong>${p[5]}</div><div class="meta"><span>${p[1]}</span><span>${p[6]}</span><span>${p[7]}</span><span>המלצה: ${p[10]}</span></div><div class="row">${WEB[k]?`<a class="btn" href="${WEB[k]}" target="_blank" rel="noopener">↗ אתר</a>`:''}<a class="btn${WEB[k]?' o':''}" href="${gmap(k)}" target="_blank" rel="noopener">⌖ מפה</a><button class="btn o" id="sclose">סגירה</button></div>`;
+ try{dlg.showModal()}catch(err){dlg.setAttribute('open','')}};
+ex.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)openSheet(t.dataset.k)});
+document.getElementById('shop').addEventListener('click',e=>{const b=e.target.closest('[data-sheet]');if(b)openSheet(b.dataset.sheet)});
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.id==='sclose')dlg.close()});
 
 const pack=['מעיל קל או ג׳קט רוח','סוודר לשכבות','מטריה מתקפלת','נעלי הליכה עם אחיזה','בגדי ערב לשישי','צעיף לערבים','בגד ים לספא','מטען נייד','כרטיס אשראי בלי עמלת המרה','מקום פנוי במזוודה לקניות','שקית מתקפלת לקניות'];
@@ -435,6 +612,19 @@ const pl=document.getElementById('packlist');
 pl.innerHTML=pack.map((p,i)=>`<li><label><input type="checkbox" data-i="${i}" ${pk[i]?'checked':''}>${p}</label></li>`).join('');
 pl.addEventListener('change',e=>{pk[e.target.dataset.i]=e.target.checked;try{localStorage.setItem('ath2p',JSON.stringify(pk))}catch(err){}});
 const n=Math.ceil((new Date('2026-12-16T12:50:00+02:00')-new Date())/864e5);
+
+const prog=document.getElementById('prog');
+const onS=()=>{const h=document.documentElement,m=h.scrollHeight-h.clientHeight;prog.style.transform=`scaleX(${m>0?h.scrollTop/m:0})`};
+addEventListener('scroll',onS,{passive:true});onS();
+if('IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+ const obs=()=>document.querySelectorAll('.prof,.collage,.snc,.lx,.slide,.mapbox,.tile,.card,.pack li,.fri .big,.fri .txtcol').forEach(el=>{if(!el.classList.contains('rv')){el.classList.add('rv');io.observe(el)}});
+ obs();new MutationObserver(obs).observe(document.getElementById('ex'),{childList:true});
+ const act=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const sec=e.target.closest('.post');
+  sec.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));e.target.classList.add('on');
+  sec.querySelectorAll(`[data-go="${e.target.id}"]`).forEach(x=>x.classList.add('on'))}),{rootMargin:'-42% 0px -52% 0px'});
+ document.querySelectorAll('.slide').forEach(s=>act.observe(s));
+}
 document.getElementById('count').textContent=n>1?`עוד ${n} ימים להמראה`:n===1?'מחר טסים!':'כבר באתונה';
 }
 </script>
